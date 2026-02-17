@@ -1,0 +1,172 @@
+﻿<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aurash | 18.02</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffd700; --pink: #ff4d6d; --dark: #0f0c29; }
+        body { 
+            margin: 0; padding: 0; font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle, #24243e, #0f0c29);
+            color: white; overflow-x: hidden; text-align: center;
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+
+        /* --- STAGE 1: ENVELOPE --- */
+        #stage1 { cursor: pointer; animation: float 3s ease-in-out infinite; }
+        .envelope { font-size: 120px; filter: drop-shadow(0 0 20px var(--gold)); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+
+        /* --- STAGE 1.5: BRO-VERIFICATION MODAL --- */
+        #modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 100; justify-content: center; align-items: center;
+        }
+        .modal {
+            background: #1a1a1a; padding: 30px; border: 3px solid var(--gold);
+            max-width: 400px; border-radius: 20px; text-align: left;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+        .modal h2 { color: var(--gold); margin-top: 0; font-family: 'Dancing Script', cursive; font-size: 2rem; }
+        .modal ul { font-size: 0.95rem; line-height: 1.8; padding-left: 20px; }
+
+
+        /* --- STAGE 2: CAKE --- */
+        #stage2 { display: none; }
+        .cake-box { position: relative; cursor: pointer; font-size: 100px; display: inline-block; margin: 40px 0; }
+        .candle { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 40px; }
+        .flame { animation: flicker 0.5s infinite alternate; }
+        @keyframes flicker { from { opacity: 1; transform: translateX(-50%) scale(1); } to { opacity: 0.7; transform: translateX(-50%) scale(1.2); } }
+        .balloon { position: absolute; font-size: 60px; animation: bobble 2s ease-in-out infinite; }
+        .b-left { left: -90px; top: 0; }
+        .b-right { right: -90px; top: 0; animation-delay: 1s; }
+        @keyframes bobble { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+
+
+        /* --- STAGE 3: GALLERY --- */
+        #stage3 { display: none; width: 90%; max-width: 1000px; padding: 50px 0; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 30px; }
+        .photo-frame { 
+            background: #1a1a1a; padding: 12px; border: 8px solid;
+            border-image: linear-gradient(45deg, #ffd700, #fff, #ffd700, #b8860b) 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); transition: 0.3s;
+        }
+        .photo-frame:hover { transform: scale(1.03); }
+        .photo-frame img { width: 100%; height: 350px; object-fit: cover; display: block; }
+        .photo-frame p { margin-top: 15px; color: var(--gold); font-weight: bold; }
+
+
+        /* --- STAGE 4: FINALE --- */
+        #stage4 { display: none; animation: heartBeat 1.5s infinite; }
+        .bromance-text { font-family: 'Dancing Script', cursive; font-size: 4rem; color: var(--pink); margin-bottom: 0; }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+
+        /* Global Buttons */
+        .btn { 
+            background: var(--gold); color: black; border: none; padding: 15px 35px; 
+            font-size: 1rem; font-weight: bold; border-radius: 50px; cursor: pointer; 
+            margin-top: 20px; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,215,0,0.3); }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+
+    <div id="stage1">
+        <div class="envelope" onclick="showModal()">✉️</div>
+        <p style="letter-spacing: 2px; opacity: 0.8;">A secret delivery for Aurash...</p>
+    </div>
+
+
+    <div id="modal-overlay">
+        <div class="modal">
+            <h2>Bro-Verification Required</h2>
+            <p>To access this surprise, you must agree to the following terms:</p>
+            <ul>
+                <li>The creator of this site is officially the cooler friend.</li>
+                <li>This digital surprise counts as a 10/10 birthday gift.</li>
+                <li>Aurash owes the creator a legendary party.</li>
+            </ul>
+            <button class="btn" style="width: 100%;" onclick="acceptTerms()">I AGREE (I'm the lucky one)</button>
+        </div>
+    </div>
+
+
+    <div id="stage2">
+        <h1>Happy Birthday Aurash Brother 🎈🎂</h1>
+        <div class="cake-box" onclick="blowCandle()">
+            <span class="balloon b-left">🎈</span>
+            <div id="flame" class="candle flame">🔥</div>
+            <div class="candle">🕯️</div>
+            🎂
+            <span class="balloon b-right">🎈</span>
+        </div>
+        <p id="instruction" style="font-style: italic; color: var(--gold);">Tap the flame to blow it out!</p>
+        <button id="proceed-btn" class="btn" style="display:none;" onclick="nextStage(2, 3)">Proceed to Memories</button>
+    </div>
+
+
+    <div id="stage3">
+        <h1 style="font-size: 2.5rem;">Our Core Memories</h1>
+        <div class="gallery">
+            <div class="photo-frame">
+                <img src="https://img.sanishtech.com/u/610d8e0853aacea899afdbfcd7af4c09.jpg" alt="38" width="1080" height="1920" loading="lazy" style="max-width:100%;height:auto;">
+                <p>Pure Chaos 🤜🤛</p>
+            </div>
+            <div class="photo-frame">
+                <img src="https://img.sanishtech.com/u/a67a8fd52b59235a1a3a0f3c4f55d7b7.jpg" alt="29" width="709" height="1075" loading="lazy" style="max-width:100%;height:auto;">
+                <p>The Brotherhood ✨</p>
+            </div>
+        </div>
+        <button class="btn" onclick="nextStage(3, 4)">One Last Thing...</button>
+    </div>
+
+
+    <div id="stage4">
+        <h1 class="bromance-text">Love u Aurash brotha' 😘</h1>
+        <p style="font-size: 1.2rem; opacity: 0.8; margin-top: 10px;">(Wishing with ultimate bromance)</p>
+        <div style="font-size: 60px; margin-top: 20px;">🤜❤️🤛</div>
+    </div>
+
+
+    <script>
+        // 1. Show the Modal
+        function showModal() {
+            document.getElementById('modal-overlay').style.display = 'flex';
+        }
+
+
+        // 2. Accept Terms and show Cake
+        function acceptTerms() {
+            document.getElementById('modal-overlay').style.display = 'none';
+            document.getElementById('stage1').style.display = 'none';
+            document.getElementById('stage2').style.display = 'block';
+        }
+
+
+        // 3. Blow Candle
+        function blowCandle() {
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('instruction').innerHTML = "✨ Make a wish, Brother! ✨";
+            document.getElementById('proceed-btn').style.display = 'inline-block';
+        }
+
+
+        // 4. Universal Stage Switcher
+        function nextStage(current, next) {
+            document.getElementById('stage' + current).style.display = 'none';
+            document.getElementById('stage' + next).style.display = 'block';
+            window.scrollTo(0,0);
+        }
+    </script>
+
+
+</body>
+</html>
